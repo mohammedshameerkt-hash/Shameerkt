@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #16000d, #5c0030, #18000e);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* SECTIONS */
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* TEXT */
+
+h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+p {
+    max-width: 700px;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.subtitle {
+    font-size: 22px;
+    margin-bottom: 35px;
+}
+
+/* BUTTON */
+
+.button {
+    background: white;
+    color: #8b0038;
+    border: none;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: scale(1.1);
+}
+
+/* HEART */
+
+.big-heart {
+    font-size: 100px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+}
+
+/* HIDDEN */
+
+.hidden {
+    display: none;
+}
+
+/* LOVE CARD */
+
+.love-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 25px;
+    max-width: 750px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+/* PHOTOS */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 30px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: 0.4s;
+}
+
+.photo-grid img:hover {
+    transform: scale(1.05);
+}
+
+/* FINAL */
+
+.final {
+    background: radial-gradient(circle,#800040,#15000b);
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    animation: floatHeart 7s linear;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    h1 {
+        font-size: 40px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    .love-card {
+        padding: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- OPENING -->
+<!-- ========================= -->
+
+<section id="home">
+
+    <div class="big-heart">❤️</div>
+
+    <h1>Hey You...</h1>
+
+    <p class="subtitle">
+        I made something special for you.
+    </p>
+
+    <button class="button" onclick="openSurprise()">
+        OPEN YOUR SURPRISE ✨
+    </button>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- OUR STORY -->
+<!-- ========================= -->
+
+<section id="story" class="hidden">
+
+    <h2>Our Little Story 🥹❤️</h2>
+
+    <div class="love-card">
+
+        <p>
+            Sometimes I think about how one simple connection
+            can turn into something so beautiful.
+        </p>
+
+        <br>
+
+        <p>
+            Out of all the people in this world,
+            somehow our paths crossed.
+        </p>
+
+        <br>
+
+        <p>
+            And honestly...
+            I'm really glad they did. ❤️
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- MEMORIES -->
+<!-- ========================= -->
+
+<section id="memories" class="hidden">
+
+    <h2>Our Memories 📸</h2>
+
+    <p>
+        Every picture has a memory.
+        Every memory has a feeling.
+    </p>
+
+
+    <div class="photo-grid">
+
+        <img src="photo1.jpg" alt="Our Memory">
+
+        <img src="photo2.jpg" alt="Our Memory">
+
+        <img src="photo3.jpg" alt="Our Memory">
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- LOVE MESSAGE -->
+<!-- ========================= -->
+
+<section id="message" class="hidden">
+
+    <h2>A Message For You 💌</h2>
+
+    <div class="love-card">
+
+        <p>
+
+            I don't know what the future has planned
+            for us...
+
+            <br><br>
+
+            But I know one thing.
+
+            <br><br>
+
+            I'm grateful that you became
+            part of my life.
+
+            <br><br>
+
+            You make ordinary moments feel special.
+
+            <br><br>
+
+            And no matter how far apart we are,
+            you will always have a special place
+            in my heart. ❤️
+
+        </p>
+
+        <br>
+
+        <p>
+            Always yours ❤️
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- FINAL SURPRISE -->
+<!-- ========================= -->
+
+<section id="final" class="hidden final">
+
+    <div class="big-heart">
+        ❤️
+    </div>
+
+    <h1>One Last Thing...</h1>
+
+    <p>
+
+        If I had to choose again...
+
+        <br><br>
+
+        I'd still choose you.
+
+    </p>
+
+    <br>
+
+    <h2>
+        I LOVE YOU ❤️
+    </h2>
+
+</section>
+
+
+
+<script>
+
+
+/* ========================= */
+/* OPEN SURPRISE */
+/* ========================= */
+
+function openSurprise() {
+
+    document.getElementById("story")
+        .classList.remove("hidden");
+
+    setTimeout(function() {
+
+        document.getElementById("story")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    },300);
+
+
+    setTimeout(function() {
+
+        document.getElementById("memories")
+            .classList.remove("hidden");
+
+    },1200);
+
+
+    setTimeout(function() {
+
+        document.getElementById("message")
+            .classList.remove("hidden");
+
+    },2400);
+
+
+    setTimeout(function() {
+
+        document.getElementById("final")
+            .classList.remove("hidden");
+
+    },3600);
+
+}
+
+
+
+/* ========================= */
+/* FLOATING HEARTS */
+/* ========================= */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (Math.random() * 4 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+
+    setTimeout(function() {
+
+        heart.remove();
+
+    },8000);
+
+}
+
+
+setInterval(createHeart,500);
+
+
+</script>
+
+
+</body>
+</html>
